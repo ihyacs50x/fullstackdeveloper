@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checklist Roadmap Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Satu halaman checklist untuk menandai penguasaan materi Full-Stack Developer lengkap dengan tanggal selesai otomatis."
+    />
+    <meta
+      property="og:title"
+      content="Checklist Roadmap Full-Stack Developer"
+    />
+    <meta
+      property="og:description"
+      content="Satu halaman checklist untuk menandai penguasaan materi Full-Stack Developer lengkap dengan tanggal selesai otomatis."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        background-color: #f8fafc;
+        color: #0f172a;
+        font-family:
+          "Plus Jakarta Sans",
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: #f8fafc;
+        color: #0f172a;
+      }
+
+      .page {
+        min-height: 100vh;
+        padding: 40px 16px;
+      }
+
+      .container {
+        margin: 0 auto;
+        max-width: 72rem;
+      }
+
+      .header {
+        margin-bottom: 24px;
+      }
+
+      .title {
+        margin: 0;
+        font-size: 1.5rem;
+        line-height: 2rem;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        color: #0f172a;
+        text-wrap: balance;
+      }
+
+      .table-wrapper {
+        overflow-x: auto;
+        border: 1px solid #e2e8f0;
+        background-color: #ffffff;
+      }
+
+      table {
+        width: 100%;
+        min-width: 820px;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+      }
+
+      thead tr {
+        border-bottom: 1px solid #cbd5e1;
+        background-color: #f8fafc;
+        color: #0f172a;
+      }
+
+      th[scope="col"] {
+        padding: 12px 16px;
+        font-weight: 600;
+      }
+
+      .col-fase {
+        width: 17%;
+        border-right: 1px solid #e2e8f0;
+      }
+
+      .col-minggu {
+        width: 8%;
+        border-right: 1px solid #e2e8f0;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .col-modul {
+        width: 33%;
+        border-right: 1px solid #e2e8f0;
+      }
+
+      .col-target {
+        width: 24%;
+        border-right: 1px solid #e2e8f0;
+      }
+
+      .col-selesai {
+        width: 6%;
+        border-right: 1px solid #e2e8f0;
+        padding-left: 12px;
+        padding-right: 12px;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .col-tanggal {
+        width: 12%;
+        white-space: nowrap;
+      }
+
+      tbody tr {
+        background-color: #ffffff;
+        transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      tbody tr:hover {
+        background-color: #f8fafc;
+      }
+
+      tbody tr.is-completed {
+        background-color: rgba(240, 253, 244, 0.7);
+      }
+
+      tbody tr.is-completed:hover {
+        background-color: #f0fdf4;
+      }
+
+      tbody tr.border-row {
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      tbody tr.border-phase {
+        border-bottom: 1px solid #cbd5e1;
+      }
+
+      th[scope="rowgroup"] {
+        vertical-align: top;
+        border-right: 1px solid #e2e8f0;
+        background-color: #ffffff;
+        padding: 12px 16px;
+        font-weight: 600;
+        color: #0f172a;
+      }
+
+      th[scope="rowgroup"].phase-divider {
+        border-bottom: 1px solid #cbd5e1;
+      }
+
+      .cell-minggu {
+        border-right: 1px solid #e2e8f0;
+        padding: 12px 16px;
+        text-align: right;
+        font-family:
+          "IBM Plex Mono",
+          ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          Monaco,
+          Consolas,
+          monospace;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        color: #0f172a;
+      }
+
+      tr.is-completed .cell-minggu {
+        color: #15803d;
+      }
+
+      .cell-modul {
+        border-right: 1px solid #e2e8f0;
+        padding: 12px 16px;
+        line-height: 1.625;
+        color: #0f172a;
+      }
+
+      tr.is-completed .cell-modul {
+        color: rgba(15, 23, 42, 0.75);
+      }
+
+      .cell-target {
+        border-right: 1px solid #e2e8f0;
+        padding: 12px 16px;
+        line-height: 1.625;
+        color: #334155;
+      }
+
+      .cell-check {
+        border-right: 1px solid #e2e8f0;
+        padding: 0;
+        text-align: center;
+      }
+
+      .check-label {
+        display: flex;
+        min-height: 44px;
+        width: 100%;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 12px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .check-box {
+        display: flex;
+        height: 20px;
+        width: 20px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+        border: 1px solid #94a3b8;
+        background-color: #ffffff;
+        color: #ffffff;
+        transition:
+          background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .check-label:hover .check-box {
+        border-color: #475569;
+      }
+
+      .check-input:checked + .check-box {
+        border-color: #16a34a;
+        background-color: #16a34a;
+      }
+
+      .check-input:checked + .check-box svg {
+        opacity: 1;
+      }
+
+      .check-box svg {
+        width: 14px;
+        height: 14px;
+        opacity: 0;
+        transition: opacity 150ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .check-input:focus-visible + .check-box {
+        outline: 2px solid #16a34a;
+        outline-offset: 2px;
+      }
+
+      .cell-tanggal {
+        padding: 12px 16px;
+        font-family:
+          "IBM Plex Mono",
+          ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          Monaco,
+          Consolas,
+          monospace;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        color: #64748b;
+      }
+
+      tr.is-completed .cell-tanggal {
+        font-weight: 500;
+        color: #15803d;
+      }
+
+      @media (min-width: 640px) {
+        .page {
+          padding: 56px 32px;
+        }
+
+        .title {
+          font-size: 1.875rem;
+          line-height: 2.25rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="container">
+        <header class="header">
+          <h1 class="title">Roadmap Full-Stack Developer</h1>
+        </header>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" class="col-fase">Fase</th>
+                <th scope="col" class="col-minggu">Minggu</th>
+                <th scope="col" class="col-modul">Modul &amp; Fokus Utama</th>
+                <th scope="col" class="col-target">
+                  Target Output / Checklist
+                </th>
+                <th scope="col" class="col-selesai">Selesai</th>
+                <th scope="col" class="col-tanggal">Tanggal Selesai</th>
+              </tr>
+            </thead>
+            <tbody id="roadmap-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        var STORAGE_KEY = "fullstack_roadmap_completed_dates_v1";
+
+        var SHORT_MONTHS_ID = [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "Mei",
+          "Jun",
+          "Jul",
+          "Agu",
+          "Sep",
+          "Okt",
+          "Nov",
+          "Des",
+        ];
+
+        var ROADMAP_PHASES = [
+          {
+            id: "fase-1",
+            fase: "Fase 1: Fondasi Web",
+            items: [
+              {
+                id: "modul-1",
+                minggu: "1",
+                modul: "Modul 1: HTML & CSS (Struktur, Flexbox/Grid, Responsif)",
+                targetOutput: "Halaman profil / form input sederhana",
+              },
+              {
+                id: "modul-2",
+                minggu: "2",
+                modul:
+                  "Modul 2: Dasar JavaScript (Variabel, Loop, Array, Object, Function)",
+                targetOutput: "Program perhitungan poin / filter data",
+              },
+              {
+                id: "modul-3",
+                minggu: "3",
+                modul: "Modul 3: Front-End Pemula (DOM, Event, LocalStorage)",
+                targetOutput: "Aplikasi daftar tugas / poin siswa tanpa reload",
+              },
+            ],
+          },
+          {
+            id: "fase-2",
+            fase: "Fase 2: React",
+            items: [
+              {
+                id: "modul-4",
+                minggu: "4",
+                modul: "Modul 4: React Dasar (Component, JSX, Props, State)",
+                targetOutput: "Migrasi proyek Fase 1 ke komponen React",
+              },
+              {
+                id: "modul-5",
+                minggu: "5",
+                modul:
+                  "Modul 5: React Fundamental (Hooks, Routing, Fetch/Axios API)",
+                targetOutput: "Web multi-halaman dengan data dinamis",
+              },
+              {
+                id: "modul-6",
+                minggu: "6",
+                modul:
+                  "Modul 6: Pendalaman React (Context API/Redux, Clean Code)",
+                targetOutput: "Refactor kode proyek React agar lebih rapi",
+              },
+            ],
+          },
+          {
+            id: "fase-3",
+            fase: "Fase 3: Python & Django",
+            items: [
+              {
+                id: "modul-7",
+                minggu: "7",
+                modul:
+                  "Modul 7: Dasar Python (Sintaks, Struktur Data, OOP Dasar)",
+                targetOutput: "Skrip pengolahan data sederhana",
+              },
+              {
+                id: "modul-8",
+                minggu: "8",
+                modul:
+                  "Modul 8: Back-End Django (HTTP, REST API, CRUD, Postman)",
+                targetOutput: "API CRUD data siswa/pelanggaran",
+              },
+              {
+                id: "modul-9",
+                minggu: "9",
+                modul:
+                  "Modul 9: Database & Keamanan (SQLite/PostgreSQL, Auth)",
+                targetOutput: "Fitur login, logout, dan hak akses admin",
+              },
+            ],
+          },
+          {
+            id: "fase-4",
+            fase: "Fase 4: Deploy & Capstone",
+            items: [
+              {
+                id: "modul-10-11",
+                minggu: "10",
+                modul: "Modul 10 & 11: Git/GitHub & Deployment Cloud",
+                targetOutput: "Kode terunggah di GitHub & uji coba deploy",
+              },
+              {
+                id: "proyek-akhir",
+                minggu: "11\u201312",
+                modul: "Proyek Akhir (Capstone Mandiri)",
+                targetOutput:
+                  "Aplikasi Full-Stack (Absensi & Poin Siswa) online",
+              },
+            ],
+          },
+        ];
+
+        function formatTodayId() {
+          var now = new Date();
+          return (
+            now.getDate() +
+            " " +
+            SHORT_MONTHS_ID[now.getMonth()] +
+            " " +
+            now.getFullYear()
+          );
+        }
+
+        function loadCompletedDates() {
+          try {
+            var raw = window.localStorage.getItem(STORAGE_KEY);
+            if (!raw) {
+              return {};
+            }
+            var parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+              return {};
+            }
+            var result = {};
+            var keys = Object.keys(parsed);
+            for (var i = 0; i < keys.length; i++) {
+              var k = keys[i];
+              if (typeof parsed[k] === "string") {
+                result[k] = parsed[k];
+              }
+            }
+            return result;
+          } catch (e) {
+            return {};
+          }
+        }
+
+        function saveCompletedDates(data) {
+          try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          } catch (e) {
+            // Abaikan error penyimpanan jika dibatasi mode privat
+          }
+        }
+
+        function createCheckIcon() {
+          var ns = "http://www.w3.org/2000/svg";
+          var svg = document.createElementNS(ns, "svg");
+          svg.setAttribute("viewBox", "0 0 24 24");
+          svg.setAttribute("fill", "none");
+          svg.setAttribute("stroke", "currentColor");
+          svg.setAttribute("stroke-width", "3");
+          svg.setAttribute("stroke-linecap", "round");
+          svg.setAttribute("stroke-linejoin", "round");
+          svg.setAttribute("aria-hidden", "true");
+
+          var polyline = document.createElementNS(ns, "polyline");
+          polyline.setAttribute("points", "20 6 9 17 4 12");
+          svg.appendChild(polyline);
+
+          return svg;
+        }
+
+        var completedDates = loadCompletedDates();
+        var tbody = document.getElementById("roadmap-body");
+
+        function updateRowState(tr, dateCell, isCompleted, dateText) {
+          if (isCompleted) {
+            tr.classList.add("is-completed");
+            dateCell.textContent = dateText;
+          } else {
+            tr.classList.remove("is-completed");
+            dateCell.textContent = "\u2014";
+          }
+        }
+
+        ROADMAP_PHASES.forEach(function (phase, phaseIndex) {
+          var isLastPhase = phaseIndex === ROADMAP_PHASES.length - 1;
+
+          phase.items.forEach(function (item, itemIndex) {
+            var isFirstInPhase = itemIndex === 0;
+            var isLastInPhase = itemIndex === phase.items.length - 1;
+            var completedDate = completedDates[item.id];
+            var isCompleted = Boolean(completedDate);
+
+            var tr = document.createElement("tr");
+            if (!(isLastPhase && isLastInPhase)) {
+              tr.classList.add(isLastInPhase ? "border-phase" : "border-row");
+            }
+
+            if (isFirstInPhase) {
+              var thFase = document.createElement("th");
+              thFase.setAttribute("scope", "rowgroup");
+              thFase.rowSpan = phase.items.length;
+              if (!isLastPhase) {
+                thFase.classList.add("phase-divider");
+              }
+              thFase.textContent = phase.fase;
+              tr.appendChild(thFase);
+            }
+
+            var tdMinggu = document.createElement("td");
+            tdMinggu.className = "cell-minggu";
+            tdMinggu.textContent = item.minggu;
+            tr.appendChild(tdMinggu);
+
+            var tdModul = document.createElement("td");
+            tdModul.className = "cell-modul";
+            tdModul.textContent = item.modul;
+            tr.appendChild(tdModul);
+
+            var tdTarget = document.createElement("td");
+            tdTarget.className = "cell-target";
+            tdTarget.textContent = item.targetOutput;
+            tr.appendChild(tdTarget);
+
+            var tdCheck = document.createElement("td");
+            tdCheck.className = "cell-check";
+
+            var label = document.createElement("label");
+            label.className = "check-label";
+            label.setAttribute(
+              "aria-label",
+              "Tandai " + item.modul + " sebagai selesai"
+            );
+
+            var input = document.createElement("input");
+            input.type = "checkbox";
+            input.className = "check-input sr-only";
+            input.checked = isCompleted;
+
+            var box = document.createElement("span");
+            box.className = "check-box";
+            box.setAttribute("aria-hidden", "true");
+            box.appendChild(createCheckIcon());
+
+            label.appendChild(input);
+            label.appendChild(box);
+            tdCheck.appendChild(label);
+            tr.appendChild(tdCheck);
+
+            var tdTanggal = document.createElement("td");
+            tdTanggal.className = "cell-tanggal";
+            tr.appendChild(tdTanggal);
+
+            updateRowState(tr, tdTanggal, isCompleted, completedDate);
+
+            input.addEventListener("change", function () {
+              if (input.checked) {
+                var today = formatTodayId();
+                completedDates[item.id] = today;
+                updateRowState(tr, tdTanggal, true, today);
+              } else {
+                delete completedDates[item.id];
+                updateRowState(tr, tdTanggal, false, "");
+              }
+              saveCompletedDates(completedDates);
+            });
+
+            tbody.appendChild(tr);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
